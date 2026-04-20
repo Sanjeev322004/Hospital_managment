@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Management System - Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .login-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 30px;
+      animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo-section {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .logo-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: #718096;
+      font-weight: 500;
+    }
+
+    .api-status {
+      font-size: 11px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .api-status.connected {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+      animation: slideDown 0.3s ease-out;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.error {
+      background: #fed7d7;
+      color: #c53030;
+      border-left: 4px solid #c53030;
+    }
+
+    .alert.success {
+      background: #c6f6d5;
+      color: #22543d;
+      border-left: 4px solid #22543d;
+    }
+
+    .alert.warning {
+      background: #feebc8;
+      color: #7c2d12;
+      border-left: 4px solid #7c2d12;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: white;
+      color: #2d3748;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    input::placeholder {
+      color: #a0aec0;
+    }
+
+    input:disabled {
+      background: #f7fafc;
+      color: #a0aec0;
+      cursor: not-allowed;
+    }
+
+    .user-type-section {
+      margin-bottom: 24px;
+    }
+
+    .user-type-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2d3748;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .user-type-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .user-type-group input[type="radio"] {
+      display: none;
+    }
+
+    .user-type-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 12px 8px;
+      border: 2px solid #e2e8f0;
+      border-radius: 6px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 13px;
+      font-weight: 600;
+      color: #718096;
+      text-align: center;
+    }
+
+    .user-type-btn span {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .user-type-group input[type="radio"]:checked + .user-type-btn {
+      border-color: #667eea;
+      background: #667eea;
+      color: white;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .user-type-group .user-type-btn:hover {
+      border-color: #cbd5e0;
+      background: #f7fafc;
+    }
+
+    .user-type-group input[type="radio"]:checked + .user-type-btn:hover {
+      background: #667eea;
+    }
+
+    .password-toggle {
+      position: relative;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #718096;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 4px 8px;
+      margin-top: 24px;
+      transition: color 0.2s;
+    }
+
+    .toggle-btn:hover {
+      color: #667eea;
+    }
+
+    .remember-section {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    input[type="checkbox"] {
+      cursor: pointer;
+      width: 16px;
+      height: 16px;
+      accent-color: #667eea;
+    }
+
+    .remember-label {
+      font-size: 13px;
+      color: #4a5568;
+      cursor: pointer;
+      margin: 0;
+      text-transform: none;
+      font-weight: 400;
+      letter-spacing: normal;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    button {
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-login {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-login:hover:not(:disabled) {
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-login:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-signup {
+      background: #48bb78;
+      color: white;
+      border: 2px solid #48bb78;
+    }
+
+    .btn-signup:hover:not(:disabled) {
+      background: #38a169;
+      border-color: #38a169;
+      box-shadow: 0 6px 20px rgba(72, 187, 120, 0.3);
+      transform: translateY(-2px);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .links-section {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .links-section a {
+      display: block;
+      margin-bottom: 10px;
+      color: #667eea;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .links-section a:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      font-size: 11px;
+      color: #a0aec0;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .demo-credentials {
+      background: #f7fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-top: 20px;
+      font-size: 11px;
+      color: #718096;
+    }
+
+    .demo-credentials strong {
+      color: #2d3748;
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .demo-item {
+      margin-bottom: 4px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 400px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    .modal-close {
+      float: right;
+      font-size: 24px;
+      font-weight: bold;
+      color: #718096;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      margin: -10px -10px 0 0;
+    }
+
+    .modal-close:hover {
+      color: #2d3748;
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 30px 20px;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      .user-type-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="logo-section">
+      <span class="logo-icon">🏥</span>
+      <h1 class="logo">Hospital Management</h1>
+      <p class="tagline">Secure Patient & Staff Portal</p>
+      <div id="apiStatus" class="api-status">Checking connection...</div>
+    </div>
+
+    <div id="errorMsg" class="alert error"></div>
+    <div id="successMsg" class="alert success"></div>
+    <div id="warningMsg" class="alert warning"></div>
+
+    <form id="loginForm">
+      <div class="user-type-section">
+        <label class="user-type-label">Login as</label>
+        <div class="user-type-group">
+          <div>
+            <input 
+              type="radio" 
+              id="patient" 
+              name="userType" 
+              value="patient" 
+              checked
+            >
+            <label for="patient" class="user-type-btn">
+              <span>👤</span>
+              Patient
+            </label>
+          </div>
+
+          <div>
+            <input 
+              type="radio" 
+              id="doctor" 
+              name="userType" 
+              value="doctor"
+            >
+            <label for="doctor" class="user-type-btn">
+              <span>👨‍⚕️</span>
+              Doctor
+            </label>
+          </div>
+
+          <div>
+            <input 
+              type="radio" 
+              id="nurse" 
+              name="userType" 
+              value="nurse"
+            >
+            <label for="nurse" class="user-type-btn">
+              <span>👩‍⚕️</span>
+              Nurse
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="userId">User ID</label>
+        <input 
+          type="text" 
+          id="userId" 
+          placeholder="e.g., P001, D001, N001" 
+          required
+          autocomplete="username"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-toggle">
+          <input 
+            type="password" 
+            id="password" 
+            placeholder="Enter your password" 
+            required
+            autocomplete="current-password"
+          >
+          <button type="button" class="toggle-btn" id="togglePassword">👁️</button>
+        </div>
+      </div>
+
+      <div class="remember-section">
+        <input type="checkbox" id="rememberMe">
+        <label for="rememberMe" class="remember-label">Remember me for 30 days</label>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn-login">Log In</button>
+        <button type="button" class="btn-signup" id="signupBtn">Create New Account</button>
+      </div>
+
+      <div class="links-section">
+        <a href="#" id="forgotPasswordLink">Forgot your password?</a>
+      </div>
+    </form>
+
+    <div class="demo-credentials">
+      <strong>Demo Credentials:</strong>
+      <div class="demo-item">👤 Patient: P001 / password123</div>
+      <div class="demo-item">👨‍⚕️ Doctor: D001 / password123</div>
+      <div class="demo-item">👩‍⚕️ Nurse: N001 / password123</div>
+    </div>
+
+    <div class="footer">
+      © 2024 Hospital Management System | Backend Integrated Demo
+    </div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+// ============================================
+// CONFIGURATION
+// ============================================
+
+const API_BASE_URL = 'http://localhost:3000';
+const API_ENDPOINTS = {
+  login: `${API_BASE_URL}/api/auth/login`,
+  register: `${API_BASE_URL}/api/auth/register`,
+  logout: `${API_BASE_URL}/api/auth/logout`,
+  verify: `${API_BASE_URL}/api/auth/verify`,
+  profile: `${API_BASE_URL}/api/user/profile`,
+  forgotPassword: `${API_BASE_URL}/api/auth/forgot-password`,
+  status: `${API_BASE_URL}/api/status`
+};
+
+let isBackendConnected = false;
+let currentSessionId = null;
+
+// ============================================
+// API FUNCTIONS
+// ============================================
+
+/**
+ * Makes API request
+ */
+async function apiRequest(url, method = 'GET', data = null) {
+  try {
+    const options = {
+      method,
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    };
+
+    if (data) {
+      options.body = JSON.stringify(data);
+    }
+
+    const response = await fetch(url, options);
+    const result = await response.json();
+
+    return {
+      status: response.status,
+      success: response.ok,
+      data: result
+    };
+  } catch (error) {
+    console.error('API Error:', error);
+    return {
+      status: 0,
+      success: false,
+      data: { message: 'Network error. Is the backend running?' }
+    };
+  }
+}
+
+/**
+ * Checks backend connection
+ */
+async function checkBackendConnection() {
+  const response = await apiRequest(API_ENDPOINTS.status);
+  isBackendConnected = response.success;
+  
+  const statusElement = document.getElementById('apiStatus');
+  if (isBackendConnected) {
+    statusElement.textContent = '✓ Backend Connected';
+    statusElement.classList.add('connected');
+  } else {
+    statusElement.textContent = '✗ Backend Disconnected';
+    statusElement.classList.remove('connected');
+  }
+}
+
+/**
+ * Authenticates user via backend
+ */
+async function loginUser(userType, userId, password) {
+  const response = await apiRequest(API_ENDPOINTS.login, 'POST', {
+    userType,
+    userId,
+    password
+  });
+
+  return response;
+}
+
+/**
+ * Registers new user via backend
+ */
+async function registerUser(userType, id, password, confirmPassword, name, email, phone) {
+  const response = await apiRequest(API_ENDPOINTS.register, 'POST', {
+    userType,
+    id,
+    password,
+    confirmPassword,
+    name,
+    email,
+    phone
+  });
+
+  return response;
+}
+
+/**
+ * Gets user profile
+ */
+async function getUserProfile() {
+  const response = await apiRequest(API_ENDPOINTS.profile, 'GET');
+
+  return response;
+}
+
+/**
+ * Requests password reset
+ */
+async function requestPasswordReset(email) {
+  const response = await apiRequest(API_ENDPOINTS.forgotPassword, 'POST', {
+    email
+  });
+
+  return response;
+}
+
+// ============================================
+// UI FUNCTIONS
+// ============================================
+
+function showError(message, duration = 4000) {
+  const errorElement = document.getElementById('errorMsg');
+  errorElement.textContent = message;
+  errorElement.classList.add('show');
+  setTimeout(() => {
+    errorElement.classList.remove('show');
+  }, duration);
+}
+
+function showSuccess(message, duration = 3000) {
+  const successElement = document.getElementById('successMsg');
+  successElement.textContent = message;
+  successElement.classList.add('show');
+  setTimeout(() => {
+    successElement.classList.remove('show');
+  }, duration);
+}
+
+function setFormDisabled(disabled) {
+  const form = document.getElementById('loginForm');
+  const inputs = form.querySelectorAll('input[type="text"], input[type="password"], button');
+  inputs.forEach(input => {
+    input.disabled = disabled;
+  });
+
+  const submitBtn = form.querySelector('.btn-login');
+  if (submitBtn) {
+    if (disabled) {
+      submitBtn.innerHTML = '<span class="spinner"></span>Logging in...';
+    } else {
+      submitBtn.textContent = 'Log In';
+    }
+  }
+}
+
+function togglePasswordVisibility(e) {
+  e.preventDefault();
+  const passwordField = document.getElementById('password');
+  const toggleBtn = document.getElementById('togglePassword');
+
+  if (passwordField.type === 'password') {
+    passwordField.type = 'text';
+    toggleBtn.textContent = '👁️‍🗨️';
+  } else {
+    passwordField.type = 'password';
+    toggleBtn.textContent = '👁️';
+  }
+}
+
+// ============================================
+// FORM HANDLERS
+// ============================================
+
+async function handleLoginSubmit(e) {
+  e.preventDefault();
+
+  if (!isBackendConnected) {
+    showError('Backend is not connected. Please start the server.');
+    return;
+  }
+
+  const userType = document.querySelector('input[name="userType"]:checked').value;
+  const userId = document.getElementById('userId').value.trim();
+  const password = document.getElementById('password').value;
+  const rememberMe = document.getElementById('rememberMe').checked;
+
+  // Validation
+  if (!userId) {
+    showError('Please enter your ID');
+    return;
+  }
+
+  if (!password) {
+    showError('Please enter your password');
+    return;
+  }
+
+  setFormDisabled(true);
+
+  try {
+    const response = await loginUser(userType, userId, password);
+
+    if (response.success) {
+      currentSessionId = response.data.data.sessionId;
+      
+      // Store session locally if remember me is checked
+      if (rememberMe) {
+        localStorage.setItem('hospitalUserSession', JSON.stringify({
+          sessionId: currentSessionId,
+          userType,
+          userId,
+          savedAt: Date.now()
+        }));
+      }
+
+      showSuccess('✓ Login successful!');
+      
+      // Fetch user profile
+      const profileResponse = await getUserProfile();
+      if (profileResponse.success) {
+        const user = profileResponse.data.data;
+        console.log('User Profile:', user);
+        showSuccess(`Welcome, ${user.name}!`);
+      }
+
+     // Simulate redirect
+      setTimeout(() => {
+        if (userType === 'patient') {
+            showAppointmentForm(); // Patient ke login karte hi booking form khulega
+        } else {
+            showSuccess(`${userType} dashboard coming soon...`);
+        }
+      }, 1500); 
+
+    } else {
+      showError(response.data.message || 'Login failed');
+      setFormDisabled(false);
+    }
+
+  } catch (error) {
+    console.error('Login error:', error);
+    showError('An error occurred during login');
+    setFormDisabled(false);
+  }
+}
+
+// ============================================
+// MODAL FUNCTIONS
+// ============================================
+
+function openModal() {
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+  document.getElementById('modalBody').innerHTML = '';
+}
+
+function showSignupForm() {
+  const signupHTML = `
+    <h2 style="margin-bottom: 20px; color: #2d3748; font-size: 20px;">Create Account</h2>
+    <form id="signupFormModal">
+      <div class="form-group">
+        <label for="signup-usertype">Account Type</label>
+        <select id="signup-usertype" required>
+          <option value="">Select type...</option>
+          <option value="patient">Patient</option>
+          <option value="doctor">Doctor</option>
+          <option value="nurse">Nurse</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="signup-id">ID</label>
+        <input type="text" id="signup-id" placeholder="e.g., P004" required>
+      </div>
+      <div class="form-group">
+        <label for="signup-name">Full Name</label>
+        <input type="text" id="signup-name" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="signup-phone">Phone</label>
+        <input type="text" id="signup-phone" placeholder="Your phone number">
+      </div>
+      <div class="form-group">
+        <label for="signup-password">Password</label>
+        <input type="password" id="signup-password" placeholder="Min 6 characters" required>
+      </div>
+      <div class="form-group">
+        <label for="signup-confirm">Confirm Password</label>
+        <input type="password" id="signup-confirm" placeholder="Confirm password" required>
+      </div>
+      <div class="button-group">
+        <button type="submit" class="btn-login">Create Account</button>
+        <button type="button" class="btn-signup" onclick="closeModal()" style="background: #e2e8f0; color: #2d3748;">Cancel</button>
+      </div>
+    </form>
+  `;
+  
+  document.getElementById('modalBody').innerHTML = signupHTML;
+  openModal();
+
+  document.getElementById('signupFormModal').addEventListener('submit', handleSignupSubmit);
+}
+
+async function handleSignupSubmit(e) {
+  e.preventDefault();
+
+  if (!isBackendConnected) {
+    showError('Backend is not connected');
+    return;
+  }
+
+  const userType = document.getElementById('signup-usertype').value;
+  const id = document.getElementById('signup-id').value;
+  const name = document.getElementById('signup-name').value;
+  const email = document.getElementById('signup-email').value;
+  const phone = document.getElementById('signup-phone').value;
+  const password = document.getElementById('signup-password').value;
+  const confirm = document.getElementById('signup-confirm').value;
+
+  if (password !== confirm) {
+    showError('Passwords do not match');
+    return;
+  }
+
+  if (password.length < 6) {
+    showError('Password must be at least 6 characters');
+    return;
+  }
+
+  const response = await registerUser(userType, id, password, confirm, name, email, phone);
+
+  if (response.success) {
+    showSuccess('Account created successfully! Please log in.');
+    closeModal();
+    document.getElementById('userId').value = id;
+    document.querySelector(`input[value="${userType}"]`).checked = true;
+    document.getElementById('password').focus();
+  } else {
+    showError(response.data.message || 'Registration failed');
+  }
+}
+
+function showForgotPasswordForm() {
+  const forgotHTML = `
+    <h2 style="margin-bottom: 20px; color: #2d3748; font-size: 20px;">Reset Password</h2>
+    <form id="forgotPasswordForm">
+      <div class="form-group">
+        <label for="forgot-email">Email Address</label>
+        <input type="email" id="forgot-email" placeholder="your@email.com" required>
+      </div>
+      <div class="button-group">
+        <button type="submit" class="btn-login">Send Reset Link</button>
+        <button type="button" class="btn-signup" onclick="closeModal()" style="background: #e2e8f0; color: #2d3748;">Cancel</button>
+      </div>
+    </form>
+  `;
+
+  document.getElementById('modalBody').innerHTML = forgotHTML;
+  openModal();
+
+  document.getElementById('forgotPasswordForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('forgot-email').value;
+
+    const response = await requestPasswordReset(email);
+    
+    if (response.success) {
+      showSuccess('Password reset link sent to your email');
+      closeModal();
+    } else {
+      showError(response.data.message || 'Failed to send reset link');
+    }
+  });
+}
+// ============================================
+// APPOINTMENT BOOKING FORM (NEW)
+// ============================================
+function showAppointmentForm() {
+  const appointmentHTML = `
+    <h2 style="margin-bottom: 20px; color: #2d3748; font-size: 20px;">Book Appointment</h2>
+    <form id="appointmentFormModal">
+      <div class="form-group">
+        <label for="apt-doctor">Doctor ID</label>
+        <input type="text" id="apt-doctor" placeholder="e.g., D001 or D002" required>
+      </div>
+      <div class="form-group">
+        <label for="apt-date">Date & Time</label>
+        <input type="datetime-local" id="apt-date" required>
+      </div>
+      <div class="form-group">
+        <label for="apt-reason">Reason for Visit</label>
+        <input type="text" id="apt-reason" placeholder="e.g., Fever, Regular Checkup" required>
+      </div>
+      <div class="button-group">
+        <button type="submit" class="btn-login">Confirm Booking</button>
+        <button type="button" class="btn-signup" onclick="closeModal()" style="background: #e2e8f0; color: #2d3748;">Cancel</button>
+      </div>
+    </form>
+  `;
+
+  document.getElementById('modalBody').innerHTML = appointmentHTML;
+  openModal();
+
+  document.getElementById('appointmentFormModal').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const doctorId = document.getElementById('apt-doctor').value;
+    const date = document.getElementById('apt-date').value;
+    const reason = document.getElementById('apt-reason').value;
+    const patientId = document.getElementById('userId').value; // User ID login form se nikalega
+
+    const response = await apiRequest(`${API_BASE_URL}/api/appointments/book`, 'POST', {
+      patientId: patientId,
+      doctorId: doctorId,
+      appointmentDate: date,
+      reason: reason
+    });
+
+    if (response.success) {
+      showSuccess('✓ Appointment Booked Successfully!');
+      closeModal();
+    } else {
+      showError(response.data.message || 'Booking failed');
+    }
+  });
+}
+
+// ============================================
+// EVENT LISTENERS
+// ============================================
+
+document.addEventListener('DOMContentLoaded', async function() {
+  console.log('Initializing Hospital Management System - Frontend');
+
+  // Check backend connection
+  await checkBackendConnection();
+
+  // Login form
+  document.getElementById('loginForm').addEventListener('submit', handleLoginSubmit);
+
+  // Password toggle
+  document.getElementById('togglePassword').addEventListener('click', togglePasswordVisibility);
+
+  // Signup button
+  document.getElementById('signupBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    showSignupForm();
+  });
+
+  // Forgot password
+  document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    showForgotPasswordForm();
+  });
+
+  // Modal close
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+
+  // Close modal on outside click
+  document.getElementById('modal').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('modal')) {
+      closeModal();
+    }
+  });
+
+  console.log('✓ Frontend initialized successfully');
+});
+  </script>
+</body>
+</html>
